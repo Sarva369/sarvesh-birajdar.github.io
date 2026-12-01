@@ -403,3 +403,12 @@ a.contact-row:hover { transform: translateX(6px); }
 .lb-close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(11, 13, 31, 0.8); color: #fff; cursor: pointer; }
 .lb-close svg { width: 20px; height: 20px; }
 @media (max-width: 760px) { .cert-list .view-btn { margin-left: 2.2rem; } }
+
+/* ---------- Certificate list rows and PDF link ---------- */
+.cert-list li { flex-wrap: wrap; }
+.cert-list li > span { flex: 1 1 11rem; }
+.cert-list small + .view-btn { margin-left: 0; }
+.lb-pdf { display: block; width: fit-content; margin: 0.7rem auto 0; padding: 0.35rem 1rem; border-radius: 999px; background: rgba(11, 13, 31, 0.8); color: #fff; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.lb-pdf:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+.lb-pdf[hidden] { display: none; }
+@media (max-width: 760px) { .cert-list small + .view-btn { margin-left: 0; } }

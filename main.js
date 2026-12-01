@@ -226,6 +226,7 @@
   if (lightbox && typeof lightbox.showModal === "function") {
     const lbImg = lightbox.querySelector("img");
     const lbCap = lightbox.querySelector("figcaption");
+    const lbPdf = lightbox.querySelector(".lb-pdf");
     let opener = null;
     certTriggers.forEach((el) => {
       el.addEventListener("click", () => {
@@ -233,6 +234,10 @@
         lbImg.src = el.dataset.full;
         lbImg.alt = el.dataset.alt || el.dataset.caption || "";
         lbCap.textContent = el.dataset.caption || "";
+        if (lbPdf) {
+          if (el.dataset.pdf) { lbPdf.href = el.dataset.pdf; lbPdf.hidden = false; }
+          else { lbPdf.hidden = true; lbPdf.removeAttribute("href"); }
+        }
         lightbox.showModal();
       });
     });
