@@ -220,6 +220,33 @@
     });
   });
 
+  /* ---------- Certificate viewer ---------- */
+  const lightbox = document.getElementById("lightbox");
+  const certTriggers = document.querySelectorAll("[data-full]");
+  if (lightbox && typeof lightbox.showModal === "function") {
+    const lbImg = lightbox.querySelector("img");
+    const lbCap = lightbox.querySelector("figcaption");
+    let opener = null;
+    certTriggers.forEach((el) => {
+      el.addEventListener("click", () => {
+        opener = el;
+        lbImg.src = el.dataset.full;
+        lbImg.alt = el.dataset.alt || el.dataset.caption || "";
+        lbCap.textContent = el.dataset.caption || "";
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.closest(".lb-close")) lightbox.close();
+    });
+    lightbox.addEventListener("close", () => {
+      lbImg.removeAttribute("src");
+      if (opener) opener.focus();
+    });
+  } else {
+    certTriggers.forEach((el) => el.addEventListener("click", () => window.open(el.dataset.full, "_blank", "noopener")));
+  }
+
   /* ---------- Footer year ---------- */
   const yr = document.getElementById("year");
   if (yr) yr.textContent = new Date().getFullYear();

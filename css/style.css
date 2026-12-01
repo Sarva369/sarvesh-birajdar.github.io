@@ -387,3 +387,19 @@ a.contact-row:hover { transform: translateX(6px); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .rise { opacity: 1; transform: none; }
 }
+
+/* ---------- Certificate images ---------- */
+.cert-thumb { display: block; position: relative; width: 100%; padding: 0; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface-strong); cursor: zoom-in; }
+.cert-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center top; }
+.cert-thumb::after { content: "View full"; position: absolute; right: 0.6rem; bottom: 0.6rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(11, 13, 31, 0.8); color: #fff; font-size: 0.8rem; font-weight: 600; }
+.view-btn { margin-left: auto; flex: none; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--aqua); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.view-btn:hover { background: var(--surface-strong); }
+.cert-thumb:focus-visible, .view-btn:focus-visible, .lb-close:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+#lightbox { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; max-height: 92vh; overflow: visible; color: var(--text); }
+#lightbox::backdrop { background: rgba(5, 6, 16, 0.85); }
+#lightbox figure { margin: 0; }
+#lightbox img { display: block; width: 100%; max-height: 80vh; object-fit: contain; border-radius: 16px; background: #fff; }
+#lightbox figcaption { margin-top: 0.8rem; text-align: center; color: #eceefb; font-size: 0.95rem; }
+.lb-close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(11, 13, 31, 0.8); color: #fff; cursor: pointer; }
+.lb-close svg { width: 20px; height: 20px; }
+@media (max-width: 760px) { .cert-list .view-btn { margin-left: 2.2rem; } }
